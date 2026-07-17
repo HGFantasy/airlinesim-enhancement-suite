@@ -9,12 +9,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Added a double dash to indicate “no data” in the “Flights”-table in the aircrafts’ “Flights” tab [#65](https://github.com/ZoeBijl/airlinesim-enhancement-suite/issues/65)
+- Added a modern development toolchain: pnpm, ESLint 10 (flat config), and Vitest 4 unit tests
+- Added a GitHub Actions CI workflow that lints, tests, and packages the extension
+- Added `pnpm package` to build the release zip and `pnpm sync-vendor` to refresh vendored dependencies
+- Added a popup to the toolbar button (`default_popup`) and registered the options page (`options_ui`)
 
 ### Changed
+- Replaced the dead Bootstrap 4.4.1 CDN (stackpath.bootstrapcdn.com) with a locally vendored Bootstrap 5.3.8 stylesheet
+- Updated the popup and options pages to Bootstrap 5 markup
+- Replaced deprecated `chrome.declarativeContent.ShowPageAction` with `ShowAction`
+- Declared `minimum_chrome_version` 120 in the manifest
 
 ### Fixed
 - Fixed an issue where an error was thrown when trying to get flight data [#65](https://github.com/ZoeBijl/airlinesim-enhancement-suite/issues/65)
 - Fixed a visual issue with “Flights”-table when viewing aircraft flights [#65](https://github.com/ZoeBijl/airlinesim-enhancement-suite/issues/65)
+- Fixed the options page failing to load because it referenced a non-existent `js/jquery-3.4.1.min.js`
+- Fixed “Enchancement” typos in the popup and options pages
 
 ### Removed
 

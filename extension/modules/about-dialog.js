@@ -69,7 +69,6 @@ class AboutDialog {
         const body = document.createElement("div")
         body.className = "modal-body"
         const manifest = chrome.runtime.getManifest()
-        const description = manifest.description
         const versionName = manifest.version_name
         let version = manifest.version
         if (versionName) {

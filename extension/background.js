@@ -13,12 +13,8 @@ function setDefaultSettings() {
         schedule: setDefaultScheduleSettings()
     };
     chrome.storage.local.get(['settings'], function(result) {
-        let settings = result.settings;
-        if (!settings) {
-            settings = aesSettings;
-            chrome.storage.local.set({ settings: aesSettings }, function() {
-
-            });
+        if (!result.settings) {
+            chrome.storage.local.set({ settings: aesSettings });
         }
     });
     //
@@ -119,7 +115,7 @@ chrome.runtime.onInstalled.addListener(function() {
             conditions: [new chrome.declarativeContent.PageStateMatcher({
                 pageUrl: { hostContains: '.airlinesim.aero' },
             })],
-            actions: [new chrome.declarativeContent.ShowPageAction()]
+            actions: [new chrome.declarativeContent.ShowAction()]
     }]);
     });
 });

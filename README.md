@@ -35,6 +35,30 @@ The extensions should be added, and you can enable it.
 ### Please note
 Until AES is available on the chrome web store, this is a methode to install it directly.
 
+## Development
+
+The extension itself lives in `extension/` and runs from source: load it via
+`chrome://extensions` → enable _Developer mode_ → _Load unpacked_ → select the
+`extension/` directory.
+
+The development toolchain uses [pnpm](https://pnpm.io) (Node.js 20.19+):
+
+```
+pnpm install       # install dev dependencies
+pnpm lint          # run ESLint
+pnpm test          # run the Vitest unit tests
+pnpm package       # build dist/AES.vX.X.X.zip for release
+pnpm sync-vendor   # refresh vendored deps (jQuery, Bootstrap) from node_modules
+```
+
+Third-party runtime dependencies (jQuery, Bootstrap CSS) are vendored into
+`extension/js/vendor/` and `extension/css/vendor/` because the extension is
+loaded unpacked without a bundler. Update them by bumping the version in
+`package.json` and running `pnpm sync-vendor`.
+
+Continuous integration (lint + tests + packaging) runs via GitHub Actions on
+every push and pull request.
+
 ## History
 
 Marcipanas is the original developer of this extension.

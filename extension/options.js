@@ -94,8 +94,8 @@ function displayTopSelector() {
 }
 
 function createTopSelect(array, name) {
-    let label = $('<label for="aes-select-top-' + name + '" class="mr-sm-2"></label>').text(name + ":");
-    let select = $('<select id="aes-select-top-' + name + '" class="form-control mb-2 mr-sm-2"></select>');
+    let label = $('<label for="aes-select-top-' + name + '" class="form-label me-2 mb-2"></label>').text(name + ":");
+    let select = $('<select id="aes-select-top-' + name + '" class="form-select w-auto mb-2 me-2"></select>');
     for (let i in array) {
         select.append($('<option></option>').attr("value", array[i]).text(array[i]));
     }
