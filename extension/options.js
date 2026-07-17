@@ -59,7 +59,7 @@ $(function() {
                 }
                 //get schedule
                 if (items[key].type == 'schedule') {
-                    for (let date in items[key].data) {
+                    for (let date in items[key].date) {
                         dataPoints[server][airline][type].push(date);
                     }
                 }
@@ -94,8 +94,8 @@ function displayTopSelector() {
 }
 
 function createTopSelect(array, name) {
-    let label = $('<label for="aes-select-top-' + name + '" class="mr-sm-2"></label>').text(name + ":");
-    let select = $('<select id="aes-select-top-' + name + '" class="form-control mb-2 mr-sm-2"></select>');
+    let label = $('<label for="aes-select-top-' + name + '" class="form-label me-2 mb-2"></label>').text(name + ":");
+    let select = $('<select id="aes-select-top-' + name + '" class="form-select w-auto mb-2 me-2"></select>');
     for (let i in array) {
         select.append($('<option></option>').attr("value", array[i]).text(array[i]));
     }
@@ -108,6 +108,11 @@ function topSelectHandle() {
     let type = $('#aes-select-top-type').val();
     let div = $('#aes-div-dataDisplay');
     div.empty();
+    //Not every airline has data for every type
+    if (!dataPoints[server] || !dataPoints[server][airline] || !dataPoints[server][airline][type]) {
+        div.append($('<p></p>').text('No data for this selection.'));
+        return;
+    }
     switch (type) {
         case 'pricing':
             displayPricingData(server, airline, type, div)
@@ -144,7 +149,7 @@ function displayScheduleData(server, airline, type, div) {
     let tbody = $('<tbody></tbody>');
     dataPoints[server][airline][type].forEach(function(date) {
         let td1 = $('<td></td>').text(date);
-        let td2 = $('<td></td>').text(data[type + server + airline].data[date].schedule.length);
+        let td2 = $('<td></td>').text(data[server + airline + type].date[date].schedule.length);
         let row = $('<tr></tr>').append(td1, td2);
         tbody.append(row);
     });

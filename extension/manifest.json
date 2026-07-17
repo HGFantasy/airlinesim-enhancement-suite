@@ -2,12 +2,14 @@
     "manifest_version": 3,
     "name": "AirlineSim Enhancement Suite",
     "short_name": "AES",
-    "description": "Great quality of live improvements for AirlineSim",
+    "description": "Great quality of life improvements for AirlineSim",
     "version": "0.6.8",
     "author": "aes@hello.moiety.me",
     "homepage_url": "https://github.com/ZoeBijl/airlinesim-enhancement-suite/",
     "update_url": "https://github.com/ZoeBijl/airlinesim-enhancement-suite/releases",
+    "minimum_chrome_version": "120",
     "action": {
+        "default_popup": "popup.html",
         "default_icon": {
             "256": "images/AES-logo-256.png",
             "128": "images/AES-logo-128.png",
@@ -25,6 +27,10 @@
     },
     "background": {
         "service_worker": "background.js"
+    },
+    "options_ui": {
+        "page": "options.html",
+        "open_in_tab": true
     },
     "content_scripts": [
         {

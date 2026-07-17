@@ -1,0 +1,31 @@
+{
+    "name": "airlinesim-enhancement-suite",
+    "version": "0.6.8",
+    "description": "Great quality of life improvements for AirlineSim",
+    "private": true,
+    "type": "module",
+    "homepage": "https://github.com/ZoeBijl/airlinesim-enhancement-suite/",
+    "license": "MIT",
+    "engines": {
+        "node": "^20.19.0 || ^22.13.0 || >=24.0.0"
+    },
+    "packageManager": "pnpm@10.33.3",
+    "scripts": {
+        "lint": "eslint .",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "sync-vendor": "node scripts/sync-vendor.mjs",
+        "package": "node scripts/package.mjs"
+    },
+    "dependencies": {
+        "bootstrap": "^5.3.8",
+        "jquery": "^3.7.1"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "eslint": "^10.7.0",
+        "globals": "^17.7.0",
+        "happy-dom": "^20.10.6",
+        "vitest": "^4.1.10"
+    }
+}
