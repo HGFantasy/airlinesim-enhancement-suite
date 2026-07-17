@@ -24,6 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed an issue where an error was thrown when trying to get flight data [#65](https://github.com/ZoeBijl/airlinesim-enhancement-suite/issues/65)
 - Fixed a visual issue with “Flights”-table when viewing aircraft flights [#65](https://github.com/ZoeBijl/airlinesim-enhancement-suite/issues/65)
 - Fixed the options page failing to load because it referenced a non-existent `js/jquery-3.4.1.min.js`
+- Fixed the Data Manager crashing (“Cannot read properties of undefined”) when selecting the “schedule” type: it read schedule dates from a non-existent `data` property and built the storage key in the wrong order
+- Fixed the Data Manager crashing when a server/airline/type combination has no data; it now shows “No data for this selection.”
 - Fixed “Enchancement” typos in the popup and options pages
 
 ### Removed

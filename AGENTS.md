@@ -31,8 +31,17 @@ product in the repo.
 - **Most features only activate on `https://*.airlinesim.aero/*` pages** (see the
   `content_scripts` matches in `extension/manifest.json`). Fully exercising route/inventory/
   fleet features requires a logged-in **AirlineSim** account — an external third-party site
-  that cannot be self-hosted or mocked in this repo. End-to-end testing of those flows is not
-  automatable here without a real account.
+  that cannot be self-hosted or mocked in this repo.
+- The Chrome profile in this VM may already have a logged-in AirlineSim session (Smith
+  gameworld, airline “B2C Airways”) from previous testing; check before asking for
+  credentials. Useful test flow: dashboard → General tab → Schedule panel → “extract schedule
+  data” link, then the Route Management dashboard tab and the options-page Data Manager
+  should both show the extracted data.
+- Data is keyed in `chrome.storage.local` as `server + airline + type` (e.g.
+  `smithB2Cschedule`). Beware: different content scripts derive “airline” differently
+  (airline code vs. navbar name with spaces stripped), so the same airline can appear under
+  two identifiers (e.g. `B2C` from the schedule extractor vs. `B2CAirways` from fleet
+  management). The Data Manager's airline dropdown will then list both.
 - The **background service worker** (`extension/background.js`) runs `setDefaultSettings()` on
   install, which seeds `chrome.storage.local.settings`. This is the extension's core
   initialization and can be verified without AirlineSim by loading the extension and inspecting
